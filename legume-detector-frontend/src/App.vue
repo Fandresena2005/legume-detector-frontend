@@ -13,8 +13,8 @@ const caracteristiques = [
     icon: "bolt",
   },
   {
-    title: "Décisions fiables",
-    text: "Un score de confiance pour aider à trier, vendre ou consommer avec plus de sécurité.",
+    title: "Conseil après analyse",
+    text: "Un conseil visuel et un score de confiance pour vous aider à examiner le fruit ou le légume.",
     icon: "check",
   },
   {
@@ -27,8 +27,8 @@ const caracteristiques = [
 const etapes = [
   {
     number: "01",
-    title: "Téléchargez une photo",
-    text: "Prenez une image nette d’un légume, fruit ou légume stocké.",
+    title: "Choisissez ou prenez une photo",
+    text: "Importez une image ou utilisez la caméra de votre appareil pour photographier un fruit ou un légume.",
   },
   {
     number: "02",
@@ -37,8 +37,8 @@ const etapes = [
   },
   {
     number: "03",
-    title: "Recevez un verdict clair",
-    text: "Obtenez un résultat précis avec un niveau de confiance affiché.",
+    title: "Recevez un résultat et un conseil",
+    text: "Consultez le résultat, son niveau de confiance et un conseil visuel adapté.",
   },
 ];
 
@@ -381,13 +381,14 @@ const statistiques = [
         >
           <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div class="rounded-[1.5rem] bg-stone-50 p-5 ring-1 ring-stone-200">
-              <p
-                class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500"
-              >
-                Uploader
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">
+                Photo à analyser
               </p>
               <div class="mt-4">
                 <ImageUploader @file-selected="predict" />
+                <p class="mt-3 text-xs leading-5 text-stone-500">
+                  L’accès à la caméra est demandé uniquement lorsque tu appuies sur « Prendre une photo ».
+                </p>
               </div>
             </div>
 
@@ -411,8 +412,8 @@ const statistiques = [
                   Prêt à analyser un fruit ou un légume ?
                 </p>
                 <p class="mt-2 text-sm leading-6">
-                  Ajoutez une photo pour visualiser le verdict du modèle, son
-                  niveau de confiance et la classification détectée.
+                  Ajoutez ou prenez une photo pour voir le résultat du modèle,
+                  son niveau de confiance et un conseil visuel.
                 </p>
               </div>
             </div>
