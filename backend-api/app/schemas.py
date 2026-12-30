@@ -4,11 +4,10 @@ from pydantic import BaseModel, Field
 
 class PredictionResponse(BaseModel):
     status: str = "success"
-    prediction: str = Field(..., description="Classe prédite, ex: 'sain' ou 'pourri'")
+    prediction: str = Field(..., description="'healthy', 'rotten' ou 'autre'")
+    nom: str = Field(..., description="Nom du fruit ou légume")
     confidence: float = Field(..., ge=0, le=100, description="Confiance en pourcentage")
-    probabilities: Optional[dict] = Field(
-        default=None, description="Probabilité de chaque classe en pourcentage"
-    )
+    probabilities: Optional[dict] = None
 
 
 class ErrorResponse(BaseModel):

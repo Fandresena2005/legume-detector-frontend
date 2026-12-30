@@ -1,10 +1,20 @@
 <script setup lang="ts">
+import { ref, nextTick } from "vue";
 import ImageUploader from "@/components/ImageUploader.vue";
 import PredictionResult from "@/components/PredictionResult.vue";
 import LoadingSpinner from "@/components/LoadingSpinner.vue";
+import Historique from "@/components/Historique.vue";
 import { usePrediction } from "@/composables/usePrediction";
 
 const { predict, result, loading, error } = usePrediction();
+
+// Navigation : #historique affiche la page Historique
+const page = ref(window.location.hash);
+window.addEventListener("hashchange", async () => {
+  page.value = window.location.hash;
+  await nextTick();
+  document.getElementById(page.value.slice(1))?.scrollIntoView();
+});
 
 const caracteristiques = [
   {
@@ -80,6 +90,9 @@ const statistiques = [
             >Avantages</a
           >
           <a href="#demo" class="transition hover:text-stone-900">Démo</a>
+          <a href="#historique" class="transition hover:text-stone-900"
+            >Historique</a
+          >
         </nav>
 
         <a
@@ -91,11 +104,9 @@ const statistiques = [
       </div>
     </header>
 
-    <main>
+    <main v-show="page !== '#historique'">
       <section class="relative overflow-hidden">
-        <div
-          class="absolute inset-0 bg-lime-100/60"
-        />
+        <div class="absolute inset-0 bg-lime-100/60" />
 
         <div
           class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-28"
@@ -166,9 +177,7 @@ const statistiques = [
             <div
               class="relative overflow-hidden rounded-[2rem] border border-lime-100 bg-white p-4 shadow-[0_30px_80px_rgba(15,23,42,0.08)]"
             >
-              <div
-                class="rounded-[1.5rem] bg-lime-50 p-5"
-              >
+              <div class="rounded-[1.5rem] bg-lime-50 p-5">
                 <div
                   class="rounded-[1.25rem] bg-white p-4 shadow-sm ring-1 ring-stone-100"
                 >
@@ -189,9 +198,7 @@ const statistiques = [
                     >
                   </div>
 
-                  <div
-                    class="rounded-[1.25rem] bg-emerald-50 p-3"
-                  >
+                  <div class="rounded-[1.25rem] bg-emerald-50 p-3">
                     <div
                       class="flex items-center justify-center rounded-[1rem] border border-dashed border-lime-200 bg-white/80 p-8"
                     >
@@ -234,9 +241,7 @@ const statistiques = [
                     <div
                       class="h-2.5 w-full overflow-hidden rounded-full bg-stone-100"
                     >
-                      <div
-                        class="h-full w-[94%] rounded-full bg-emerald-500"
-                      />
+                      <div class="h-full w-[94%] rounded-full bg-emerald-500" />
                     </div>
                   </div>
                 </div>
@@ -401,6 +406,13 @@ const statistiques = [
                   {{ error }}
                 </p>
                 <PredictionResult v-if="result" :result="result" />
+                <a
+                  v-if="result"
+                  href="#historique"
+                  class="block text-sm font-semibold text-lime-700 underline"
+                >
+                  Voir la suggestion et l’historique
+                </a>
               </div>
 
               <div
@@ -465,6 +477,8 @@ const statistiques = [
         </div>
       </section>
     </main>
+
+    <Historique v-if="page === '#historique'" class="min-h-[70vh] pt-10" />
 
     <footer class="border-t border-stone-200 bg-stone-50">
       <div

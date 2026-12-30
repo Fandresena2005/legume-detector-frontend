@@ -2,7 +2,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi import FastAPI, UploadFile, File, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -15,6 +15,7 @@ from app.config import (
     MAX_FILE_SIZE_MB,
 )
 from app import model as model_module
+from app.historique import router as historique_router, enregistrer
 from app.preprocessing import load_and_preprocess_image, ImageValidationError
 from app.schemas import PredictionResponse, RootResponse
 
@@ -44,6 +45,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(historique_router)
+
 
 def _error_response(status_code: int, message: str) -> JSONResponse:
     return JSONResponse(status_code=status_code, content={"status": "error", "message": message})
@@ -51,8 +54,6 @@ def _error_response(status_code: int, message: str) -> JSONResponse:
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    # Ex: aucun fichier envoyé sur /predict. On garde le format d'erreur uniforme
-    # plutôt que le format brut de FastAPI/Pydantic.
     return _error_response(400, "Requête invalide : vérifiez qu'un fichier a bien été envoyé.")
 
 
@@ -110,5 +111,11 @@ async def predict(file: UploadFile = File(...)):
     except Exception:
         logger.exception("Erreur d'inférence")
         return _error_response(500, "Erreur lors de la prédiction.")
+
+    # Un échec de l'historique ne doit pas bloquer la prédiction.
+    try:
+        enregistrer(f"{result['nom']} : {result['prediction']}", result["confidence"])
+    except Exception:
+        logger.exception("Erreur d'enregistrement dans l'historique")
 
     return {"status": "success", **result}
