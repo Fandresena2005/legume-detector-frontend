@@ -1,6 +1,7 @@
 export interface PredictionResult {
   status: 'success'
   prediction: string
+  nom: string
   confidence: number
   probabilities?: Record<string, number> | null
 }

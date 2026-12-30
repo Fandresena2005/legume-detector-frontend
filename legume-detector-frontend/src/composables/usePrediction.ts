@@ -16,18 +16,39 @@ export function usePrediction() {
       const formData = new FormData()
       formData.append('file', file)
 
-      const response = await fetch(`${API_URL}/predict`, {
-        method: 'POST',
-        body: formData,
-      })
+      let response: Response
 
-      const payload = await response.json() as PredictionResult | { message?: string }
-      if (!response.ok) {
+      try {
+        response = await fetch(`${API_URL}/predict`, {
+          method: 'POST',
+          body: formData,
+        })
+      } catch {
         throw new Error(
-          'message' in payload && payload.message
-            ? payload.message
-            : `Erreur serveur (${response.status})`
+          "Impossible de contacter le serveur. Vérifie que le backend est démarré et que l'URL de l'API est correcte."
         )
+      }
+
+      let payload: unknown
+
+      try {
+        payload = await response.json()
+      } catch {
+        throw new Error(
+          "Le serveur a renvoyé une réponse illisible. Réessaie plus tard."
+        )
+      }
+
+      if (!response.ok) {
+        const message =
+          typeof payload === 'object' &&
+          payload !== null &&
+          'message' in payload &&
+          typeof payload.message === 'string'
+            ? payload.message
+            : `Une erreur est survenue (HTTP ${response.status}).`
+
+        throw new Error(message)
       }
 
       result.value = payload as PredictionResult
@@ -35,7 +56,7 @@ export function usePrediction() {
       error.value =
         e instanceof Error
           ? e.message
-          : "Impossible d'analyser cette image. Vérifie que le backend tourne."
+          : "Une erreur inattendue est survenue pendant l'analyse."
     } finally {
       loading.value = false
     }

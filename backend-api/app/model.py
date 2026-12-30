@@ -1,23 +1,28 @@
-"""
-Chargement et inférence du modèle Keras (EfficientNetB0, .h5).
-
-Le modèle est chargé une seule fois via `load_model()`, appelé au démarrage
-du serveur (voir main.py, événement startup). Toutes les requêtes /predict
-réutilisent ensuite la même instance en mémoire.
-"""
+"""Chargement et inférence du modèle EfficientNetB0 à 29 classes."""
+import json
 import logging
+from pathlib import Path
+
 import numpy as np
 import tensorflow as tf
 
-from app.config import MODEL_PATH, CLASS_NAMES
+from app.config import MODEL_PATH
 
 logger = logging.getLogger(__name__)
 
-_model: tf.keras.Model | None = None
+CLASSES = json.loads((Path(__file__).parent / "classes.json").read_text(encoding="utf-8"))
+
+NOMS = {
+    "Apple": "Pomme", "Banana": "Banane", "Bellpepper": "Poivron", "Carrot": "Carotte",
+    "Cucumber": "Concombre", "Grape": "Raisin", "Guava": "Goyave", "Jujube": "Jujube",
+    "Mango": "Mangue", "Orange": "Orange", "Pomegranate": "Grenade",
+    "Potato": "Pomme de terre", "Strawberry": "Fraise", "Tomato": "Tomate",
+}
+
+_model = None
 
 
 def load_model() -> None:
-    """Charge le modèle en mémoire. À appeler une seule fois, au démarrage."""
     global _model
     if _model is not None:
         return
@@ -27,47 +32,34 @@ def load_model() -> None:
     except Exception as exc:
         logger.exception("Échec du chargement du modèle")
         raise RuntimeError("Impossible de charger le modèle d'IA.") from exc
+    if _model.output_shape[-1] != len(CLASSES):
+        raise RuntimeError("Le modèle et classes.json ne correspondent pas.")
 
 
 def is_model_loaded() -> bool:
     return _model is not None
 
 
+def _etat(classe: str) -> str:
+    return "autre" if classe == "autre" else classe.split("__")[1].lower()
+
+
 def predict(img_array: np.ndarray) -> dict:
-    """
-    Exécute une inférence sur un batch d'une seule image.
-
-    img_array doit déjà être prétraité par preprocessing.py :
-    shape (1, 224, 224, 3), dtype float32, valeurs de pixels BRUTES 0-255
-    (le modèle normalise en interne, voir config.py).
-
-    Retourne un dict {prediction, confidence, probabilities}.
-    """
+    """img_array : (1, 224, 224, 3), pixels bruts 0-255."""
     if _model is None:
         raise RuntimeError("Le modèle n'est pas encore chargé.")
 
-    try:
-        raw_output = _model.predict(img_array, verbose=0)
-    except Exception as exc:
-        logger.exception("Erreur pendant l'inférence")
-        raise RuntimeError("Erreur pendant la prédiction du modèle.") from exc
+    probas = _model.predict(img_array, verbose=0)[0]
+    i = int(np.argmax(probas))
+    classe = CLASSES[i]
 
-    # Sortie sigmoid unique : proba de la classe CLASS_NAMES[1]
-    proba_class_1 = float(raw_output[0][0])
-    proba_class_0 = 1.0 - proba_class_1
-
-    if proba_class_1 >= 0.5:
-        predicted_class = CLASS_NAMES[1]
-        confidence = proba_class_1
-    else:
-        predicted_class = CLASS_NAMES[0]
-        confidence = proba_class_0
+    totaux = {"healthy": 0.0, "rotten": 0.0, "autre": 0.0}
+    for c, p in zip(CLASSES, probas):
+        totaux[_etat(c)] += float(p)
 
     return {
-        "prediction": predicted_class,
-        "confidence": round(confidence * 100, 2),
-        "probabilities": {
-            CLASS_NAMES[0]: round(proba_class_0 * 100, 2),
-            CLASS_NAMES[1]: round(proba_class_1 * 100, 2),
-        },
+        "prediction": _etat(classe),
+        "nom": "Non reconnu" if classe == "autre" else NOMS.get(classe.split("__")[0], classe),
+        "confidence": min(round(float(probas[i]) * 100, 2), 100.0),
+        "probabilities": {k: min(round(v * 100, 2), 100.0) for k, v in totaux.items()},
     }
