@@ -37,7 +37,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- Modèle ---
-MODEL_PATH = os.getenv("MODEL_PATH", "models/model.h5")
+MODEL_PATH = os.getenv("MODEL_PATH", "models/legume_detector_model.keras")
 IMG_SIZE = (224, 224)  # Vérifié depuis model.input_shape
 
 # --- Classes (ordre NON confirmé, voir docstring ci-dessus) ---

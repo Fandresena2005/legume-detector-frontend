@@ -1,10 +1,47 @@
 <script setup lang="ts">
+import { computed, ref, nextTick, watch, onMounted, onUnmounted } from "vue";
 import ImageUploader from "@/components/ImageUploader.vue";
 import PredictionResult from "@/components/PredictionResult.vue";
 import LoadingSpinner from "@/components/LoadingSpinner.vue";
+import Historique from "@/components/Historique.vue";
+import SuggestionBubble from "@/components/SuggestionBubble.vue";
+import { suggestion } from "@/composables/freshness";
 import { usePrediction } from "@/composables/usePrediction";
+import { useHistorique } from "@/composables/useHistorique";
 
 const { predict, result, loading, error } = usePrediction();
+const { produits, charger } = useHistorique();
+
+const recherche = ref("");
+watch(recherche, (v) => {
+  if (v) window.location.hash = "historique";
+});
+const urgents = computed(
+  () => produits.value.filter((p) => p.status !== "sain").length,
+);
+
+let minuteur: number;
+onMounted(() => {
+  charger();
+  minuteur = window.setInterval(charger, 30_000);
+});
+onUnmounted(() => clearInterval(minuteur));
+
+// Bulle de suggestion après chaque analyse
+const message = ref("");
+watch(result, (r) => {
+  message.value = r ? suggestion(r.nom, r.prediction, r.confidence) : "";
+  if (r) charger();
+});
+
+// Navigation : #historique affiche la page Historique
+const page = ref(window.location.hash);
+window.addEventListener("hashchange", async () => {
+  page.value = window.location.hash;
+  await nextTick();
+  if (page.value === "#historique") return window.scrollTo(0, 0);
+  document.getElementById(page.value.slice(1))?.scrollIntoView();
+});
 
 const caracteristiques = [
   {
@@ -28,7 +65,7 @@ const etapes = [
   {
     number: "01",
     title: "Téléchargez une photo",
-    text: "Prenez une image nette d’un fruit ou d’un légume, posé sur une surface claire.",
+    text: "Prenez une image nette d’un légume, fruit ou légume stocké.",
   },
   {
     number: "02",
@@ -51,21 +88,15 @@ const statistiques = [
 
 <template>
   <div class="page-shell text-stone-800">
-    <a
-      href="#contenu-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-stone-900 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
-    >
-      Aller au contenu principal
-    </a>
     <header
-      class="sticky top-0 z-30 border-b border-stone-200/80 bg-[#f6f4ed]/85 backdrop-blur-xl"
+      class="sticky top-0 z-30 border-b border-white/40 bg-[#f8f9f2]/80 backdrop-blur-xl"
     >
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8"
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4 lg:px-8"
       >
-        <a href="#contenu-principal" class="flex items-center gap-3" aria-label="Fruit & Légumes Detector, accueil">
+        <div class="flex items-center gap-3">
           <div
-            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#147d5a] text-lg font-bold text-white shadow-lg shadow-emerald-900/15"
+            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-lg font-bold text-white shadow-lg shadow-lime-200"
           >
             V
           </div>
@@ -74,44 +105,44 @@ const statistiques = [
               Fruit &amp; Légumes Detector
             </p>
           </div>
-        </a>
+        </div>
 
         <nav
-          class="hidden items-center gap-8 text-sm font-medium text-stone-600 md:flex"
-          aria-label="Navigation principale"
+          class="flex flex-wrap items-center gap-5 text-sm font-medium text-stone-600"
         >
-          <a href="#fonctionnement" class="transition hover:text-stone-900"
-            >Fonctionnement</a
-          >
-          <a href="#avantages" class="transition hover:text-stone-900"
-            >Avantages</a
-          >
-          <a href="#demo" class="transition hover:text-stone-900">Démo</a>
+          <a href="#fonctionnement" class="transition hover:text-stone-900">Fonctionnement</a>
+          <a href="#avantages" class="transition hover:text-stone-900">Avantages</a>
+          <a href="#demo" class="transition hover:text-stone-900">Analyser</a>
+          <a href="#historique" class="transition hover:text-stone-900">
+            Mes produits
+            <span v-if="urgents" class="ml-1 rounded-full bg-rose-600 px-1.5 text-xs text-white">{{ urgents }}</span>
+          </a>
         </nav>
 
-        <a
-          href="#demo"
-          class="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-stone-200 transition hover:-translate-y-0.5 hover:bg-stone-800"
-        >
-          Tester maintenant
-        </a>
+        <input
+          v-model="recherche"
+          type="search"
+          aria-label="Rechercher dans mes produits"
+          placeholder="Rechercher un produit"
+          class="w-full rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm shadow-lg shadow-stone-200 sm:w-64"
+        />
       </div>
     </header>
 
-    <main id="contenu-principal">
+    <main v-show="page !== '#historique'">
       <section class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-[#e8f0e5]/75" />
+        <div class="absolute inset-0 bg-lime-100/60" />
 
         <div
           class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-28"
         >
           <div>
             <div
-              class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f2c8a5] bg-[#fff4e9] px-4 py-2 text-sm font-medium text-[#a45327]"
+              class="mb-6 inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-4 py-2 text-sm font-medium text-lime-800"
             >
               <svg
                 viewBox="0 0 24 24"
-                class="h-4 w-4 text-[#df8248]"
+                class="h-4 w-4 text-lime-600"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
@@ -139,7 +170,7 @@ const statistiques = [
             <div class="mt-8 flex flex-wrap gap-4">
               <a
                 href="#demo"
-                class="rounded-full bg-[#df8248] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-900/15 transition hover:-translate-y-0.5 hover:bg-[#c96f38]"
+                class="rounded-full bg-lime-500 px-6 py-3.5 text-sm font-semibold text-stone-900 shadow-lg shadow-lime-200 transition hover:-translate-y-0.5 hover:bg-lime-400"
               >
                 Essayer le détecteur
               </a>
@@ -255,14 +286,14 @@ const statistiques = [
         </div>
       </section>
 
-      <section id="avantages" aria-labelledby="avantages-titre" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8">
+      <section id="avantages" class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <p
             class="text-sm font-semibold uppercase tracking-[0.2em] text-lime-700"
           >
             Pourquoi c’est utile
           </p>
-          <h2 id="avantages-titre" class="mt-4 text-3xl font-black text-stone-900 sm:text-4xl">
+          <h2 class="mt-4 text-3xl font-black text-stone-900 sm:text-4xl">
             Un outil pensé pour agir plus vite et mieux.
           </h2>
         </div>
@@ -330,7 +361,7 @@ const statistiques = [
         </div>
       </section>
 
-      <section id="fonctionnement" aria-labelledby="fonctionnement-titre" class="scroll-mt-24 bg-stone-950 py-20 text-white">
+      <section id="fonctionnement" class="bg-stone-950 py-20 text-white">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
           <div class="mx-auto max-w-2xl text-center">
             <p
@@ -338,7 +369,7 @@ const statistiques = [
             >
               Comment ça marche
             </p>
-            <h2 id="fonctionnement-titre" class="mt-4 text-3xl font-black sm:text-4xl">
+            <h2 class="mt-4 text-3xl font-black sm:text-4xl">
               Une expérience simple, claire et immédiate.
             </h2>
           </div>
@@ -363,15 +394,15 @@ const statistiques = [
         </div>
       </section>
 
-      <section id="demo" aria-labelledby="demo-titre" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8">
+      <section id="demo" class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
         <div class="mb-10 text-center">
           <p
             class="text-sm font-semibold uppercase tracking-[0.2em] text-lime-700"
           >
-            Démo produit
+            Analyse
           </p>
-          <h2 id="demo-titre" class="mt-4 text-3xl font-black text-stone-900 sm:text-4xl">
-            Testez directement l’outil
+          <h2 class="mt-4 text-3xl font-black text-stone-900 sm:text-4xl">
+            Analysez votre produit
           </h2>
         </div>
 
@@ -390,7 +421,7 @@ const statistiques = [
               </div>
             </div>
 
-              <div class="flex flex-col justify-center" aria-live="polite" aria-atomic="true">
+            <div class="flex flex-col justify-center">
               <div class="space-y-4">
                 <LoadingSpinner v-if="loading" />
                 <p
@@ -400,6 +431,13 @@ const statistiques = [
                   {{ error }}
                 </p>
                 <PredictionResult v-if="result" :result="result" />
+                <a
+                  v-if="result"
+                  href="#historique"
+                  class="block text-sm font-semibold text-lime-700 underline"
+                >
+                  Voir mes fruits et légumes
+                </a>
               </div>
 
               <div
@@ -442,10 +480,34 @@ const statistiques = [
               boutique ou une production locale, l’outil vous aide à prendre des
               décisions plus intelligentes et moins de gaspillage.
             </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+              <span
+                class="rounded-full bg-lime-50 px-4 py-2 text-sm font-medium text-lime-800"
+                >Ménages</span
+              >
+              <span
+                class="rounded-full bg-lime-50 px-4 py-2 text-sm font-medium text-lime-800"
+                >Marchands</span
+              >
+              <span
+                class="rounded-full bg-lime-50 px-4 py-2 text-sm font-medium text-lime-800"
+                >Agriculteurs</span
+              >
+              <span
+                class="rounded-full bg-lime-50 px-4 py-2 text-sm font-medium text-lime-800"
+                >Restaurants</span
+              >
+            </div>
           </div>
         </div>
       </section>
     </main>
+
+    <div v-if="page === '#historique'" class="mx-auto min-h-[70vh] max-w-5xl px-6 py-10">
+      <Historique :recherche="recherche" />
+    </div>
+
+    <SuggestionBubble :message="message" @close="message = ''" />
 
     <footer class="border-t border-stone-200 bg-stone-50">
       <div
