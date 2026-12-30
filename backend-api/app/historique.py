@@ -43,4 +43,10 @@ def enregistrer(resultat: str, confiance: float) -> None:
 
 @router.get("")
 def lister():
-    return requete("SELECT * FROM historique ORDER BY id DESC LIMIT 20")
+    return requete("SELECT * FROM historique ORDER BY id DESC LIMIT 200")
+
+
+@router.delete("/{ligne_id}")
+def supprimer(ligne_id: int):
+    requete("DELETE FROM historique WHERE id = ?", (ligne_id,))
+    return {"status": "success"}

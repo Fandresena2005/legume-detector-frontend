@@ -1,18 +1,45 @@
 <script setup lang="ts">
-import { ref, nextTick } from "vue";
+import { computed, ref, nextTick, watch, onMounted, onUnmounted } from "vue";
 import ImageUploader from "@/components/ImageUploader.vue";
 import PredictionResult from "@/components/PredictionResult.vue";
 import LoadingSpinner from "@/components/LoadingSpinner.vue";
 import Historique from "@/components/Historique.vue";
+import SuggestionBubble from "@/components/SuggestionBubble.vue";
+import { suggestion } from "@/composables/freshness";
 import { usePrediction } from "@/composables/usePrediction";
+import { useHistorique } from "@/composables/useHistorique";
 
 const { predict, result, loading, error } = usePrediction();
+const { produits, charger } = useHistorique();
+
+const recherche = ref("");
+watch(recherche, (v) => {
+  if (v) window.location.hash = "historique";
+});
+const urgents = computed(
+  () => produits.value.filter((p) => p.status !== "sain").length,
+);
+
+let minuteur: number;
+onMounted(() => {
+  charger();
+  minuteur = window.setInterval(charger, 30_000);
+});
+onUnmounted(() => clearInterval(minuteur));
+
+// Bulle de suggestion après chaque analyse
+const message = ref("");
+watch(result, (r) => {
+  message.value = r ? suggestion(r.nom, r.prediction, r.confidence) : "";
+  if (r) charger();
+});
 
 // Navigation : #historique affiche la page Historique
 const page = ref(window.location.hash);
 window.addEventListener("hashchange", async () => {
   page.value = window.location.hash;
   await nextTick();
+  if (page.value === "#historique") return window.scrollTo(0, 0);
   document.getElementById(page.value.slice(1))?.scrollIntoView();
 });
 
@@ -65,7 +92,7 @@ const statistiques = [
       class="sticky top-0 z-30 border-b border-white/40 bg-[#f8f9f2]/80 backdrop-blur-xl"
     >
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8"
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4 lg:px-8"
       >
         <div class="flex items-center gap-3">
           <div
@@ -81,26 +108,24 @@ const statistiques = [
         </div>
 
         <nav
-          class="hidden items-center gap-8 text-sm font-medium text-stone-600 md:flex"
+          class="flex flex-wrap items-center gap-5 text-sm font-medium text-stone-600"
         >
-          <a href="#fonctionnement" class="transition hover:text-stone-900"
-            >Fonctionnement</a
-          >
-          <a href="#avantages" class="transition hover:text-stone-900"
-            >Avantages</a
-          >
-          <a href="#demo" class="transition hover:text-stone-900">Démo</a>
-          <a href="#historique" class="transition hover:text-stone-900"
-            >Historique</a
-          >
+          <a href="#fonctionnement" class="transition hover:text-stone-900">Fonctionnement</a>
+          <a href="#avantages" class="transition hover:text-stone-900">Avantages</a>
+          <a href="#demo" class="transition hover:text-stone-900">Analyser</a>
+          <a href="#historique" class="transition hover:text-stone-900">
+            Mes produits
+            <span v-if="urgents" class="ml-1 rounded-full bg-rose-600 px-1.5 text-xs text-white">{{ urgents }}</span>
+          </a>
         </nav>
 
-        <a
-          href="#demo"
-          class="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-stone-200 transition hover:-translate-y-0.5 hover:bg-stone-800"
-        >
-          Tester maintenant
-        </a>
+        <input
+          v-model="recherche"
+          type="search"
+          aria-label="Rechercher dans mes produits"
+          placeholder="Rechercher un produit"
+          class="w-full rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm shadow-lg shadow-stone-200 sm:w-64"
+        />
       </div>
     </header>
 
@@ -374,10 +399,10 @@ const statistiques = [
           <p
             class="text-sm font-semibold uppercase tracking-[0.2em] text-lime-700"
           >
-            Démo produit
+            Analyse
           </p>
           <h2 class="mt-4 text-3xl font-black text-stone-900 sm:text-4xl">
-            Testez directement l’outil
+            Analysez votre produit
           </h2>
         </div>
 
@@ -411,7 +436,7 @@ const statistiques = [
                   href="#historique"
                   class="block text-sm font-semibold text-lime-700 underline"
                 >
-                  Voir la suggestion et l’historique
+                  Voir mes fruits et légumes
                 </a>
               </div>
 
@@ -478,7 +503,11 @@ const statistiques = [
       </section>
     </main>
 
-    <Historique v-if="page === '#historique'" class="min-h-[70vh] pt-10" />
+    <div v-if="page === '#historique'" class="mx-auto min-h-[70vh] max-w-5xl px-6 py-10">
+      <Historique :recherche="recherche" />
+    </div>
+
+    <SuggestionBubble :message="message" @close="message = ''" />
 
     <footer class="border-t border-stone-200 bg-stone-50">
       <div
