@@ -19,6 +19,32 @@ npm run dev
 
 Le site tourne sur `http://localhost:5173`. Assure-toi que le backend FastAPI tourne en parallèle (par défaut sur `http://localhost:8000`).
 
+## API Backend
+
+Le backend expose les endpoints suivants :
+
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Vérifier que l'API fonctionne |
+| POST | `/predict` | Analyser une image de fruit ou légume | 
+
+### Réponse de prédiction réussie
+
+L'endpoint `/predict` retourne un objet JSON contenant :
+
+- `status` : état de la requête (`success`).
+- `prediction` : classe prédite (`sain` ou `pourri`).
+- `confidence` : niveau de confiance en pourcentage.
+- `probabilities` : probabilités associées à chaque classe.
+
+### Gestion des erreurs
+
+L'API utilise notamment les codes HTTP suivants :
+
+- `400` : requête invalide ou image non acceptée.
+- `500` : erreur interne pendant le traitement.
+- `503` : modèle de prédiction non disponible.
+
 ## Structure du projet
 
 ```
