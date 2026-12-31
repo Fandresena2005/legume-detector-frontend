@@ -28,3 +28,5 @@ Il échoue aussi si la taille de sortie du modèle diffère du nombre de classes
 
 1. Décoder les octets avec Pillow.
 2. Rejeter les fichiers qui ne sont pas des images valides.
+3. Convertir en RGB.
+4. Redimensionner en 224x224 avec un rééchantillonnage bilinéaire.
