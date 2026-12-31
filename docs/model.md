@@ -48,3 +48,8 @@ Pomme, banane, poivron, carotte, concombre, raisin, goyave, jujube, mangue, oran
 1. Enregistrez le nouveau modèle au format `.keras`.
 2. Mettez à jour `app/classes.json` dans l'ordre des classes d'entraînement.
 3. Mettez à jour `NOMS` dans `app/model.py` pour les nouveaux produits.
+4. Mettez à jour la table des durées dans `freshness.ts`.
+
+## Identifiants Kaggle
+
+Lisez le jeton depuis un secret Colab. Ne l'écrivez jamais dans une cellule du notebook.
