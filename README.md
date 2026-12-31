@@ -6,3 +6,5 @@ Envoyez ou prenez une photo d'un fruit ou d'un légume pour savoir s'il paraît 
 
 - Envoi d'une photo par glisser-déposer, sélection de fichier ou appareil photo
 - Classification en 29 classes : 14 produits, sains ou pourris, plus « non reconnu »
+- Score de confiance pour chaque analyse
+- Historique des produits analysés avec une durée de conservation indicative
