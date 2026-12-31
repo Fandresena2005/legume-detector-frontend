@@ -20,3 +20,8 @@ Les prédictions réussies pendant les tests sont écrites dans la base d'histor
 - Extension non prise en charge
 - Fichier vide
 - Image corrompue
+
+## Cas non couverts
+
+- Points d'accès de l'historique
+- Limite de taille des fichiers
