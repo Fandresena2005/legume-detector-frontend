@@ -54,3 +54,7 @@ npm install
 cp .env.example .env
 npm run dev
 ```
+
+## Vérifier l'installation
+
+1. Ouvrez `http://127.0.0.1:8000/` et vérifiez que le statut est `running`.
