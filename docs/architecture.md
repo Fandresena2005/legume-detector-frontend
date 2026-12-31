@@ -16,3 +16,5 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 |---|---|
 | Application Vue | Capturer la photo, afficher le verdict et l'historique |
 | Serveur FastAPI | Valider les envois, lancer l'inférence, enregistrer les résultats |
+| Modèle Keras | Classer l'image parmi 29 classes |
+| Base SQLite | Conserver l'historique des analyses |
