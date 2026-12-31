@@ -44,3 +44,10 @@ curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
   "probabilities": {"healthy": 95.1, "rotten": 4.2, "autre": 0.7}
 }
 ```
+
+### Champs de la réponse
+
+| Champ | Type | Description |
+|---|---|---|
+| `status` | chaîne | `success` |
+| `prediction` | chaîne | `healthy`, `rotten` ou `autre` |
