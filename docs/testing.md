@@ -15,3 +15,6 @@ Les prédictions réussies pendant les tests sont écrites dans la base d'histor
 ## Cas couverts
 
 - État du point d'accès racine
+- Prédiction avec un JPEG valide
+- Prédiction avec un PNG valide
+- Extension non prise en charge
