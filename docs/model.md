@@ -40,3 +40,7 @@ Le découpage utilise `split-folders` avec la graine 42.
 Le notebook affiche la précision sur le test, un rapport de classification et une matrice de confusion.
 
 ## Produits reconnus
+
+Pomme, banane, poivron, carotte, concombre, raisin, goyave, jujube, mangue, orange, grenade, pomme de terre, fraise et tomate.
+
+## Remplacer le modèle
