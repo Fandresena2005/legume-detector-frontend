@@ -11,3 +11,6 @@ La documentation interactive est disponible sur `/docs` et `/redoc`.
 | GET | `/` | Vérification de l'état |
 | POST | `/predict` | Analyser une image |
 | GET | `/historique` | Lister les 200 dernières analyses |
+| DELETE | `/historique/{ligne_id}` | Supprimer une entrée de l'historique |
+
+## GET /
