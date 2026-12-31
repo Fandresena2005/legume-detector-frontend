@@ -19,3 +19,9 @@ Détecter les produits sains ou pourris afin de réduire le gaspillage alimentai
 | Entraînement | 80 % |
 | Validation | 10 % |
 | Test | 10 % |
+
+Le découpage utilise `split-folders` avec la graine 42.
+
+## Modèle
+
+- Base EfficientNetB0
