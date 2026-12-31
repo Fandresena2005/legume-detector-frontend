@@ -46,3 +46,6 @@ L'application est servie sur `http://localhost:5173` et l'API sur `http://127.0.
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Prise en main](docs/getting-started.md)
+- [Référence de l'API](docs/api.md)
+- [Backend](docs/backend.md)
