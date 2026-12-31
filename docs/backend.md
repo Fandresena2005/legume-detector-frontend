@@ -10,3 +10,5 @@ Le backend est une application FastAPI située dans `backend-api/`.
 | `app/model.py` | Chargement du modèle et inférence |
 | `app/preprocessing.py` | Décodage et redimensionnement des images |
 | `app/historique.py` | Historique SQLite et ses routes |
+| `app/config.py` | Réglages issus de l'environnement |
+| `app/schemas.py` | Modèles de réponse Pydantic |
