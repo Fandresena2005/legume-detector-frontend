@@ -9,3 +9,10 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
                                   |
                                   +-->  Historique SQLite
 ```
+
+## Composants
+
+| Composant | Responsabilité |
+|---|---|
+| Application Vue | Capturer la photo, afficher le verdict et l'historique |
+| Serveur FastAPI | Valider les envois, lancer l'inférence, enregistrer les résultats |
