@@ -58,3 +58,17 @@ curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
 ## GET /historique
 
 Renvoie les entrées les plus récentes en premier.
+
+```json
+[
+  {
+    "id": 12,
+    "date": "2026-12-31T10:15:00",
+    "resultat": "Pomme : healthy",
+    "confiance": 94.72,
+    "suggestion": "Aspect frais : conservez-le bien et vérifiez-le avant de le consommer."
+  }
+]
+```
+
+## DELETE /historique/{ligne_id}
