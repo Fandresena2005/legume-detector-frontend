@@ -39,3 +39,6 @@ Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'histor
 | Condition | Verdict |
 |---|---|
 | `prediction` vaut `autre` | Non reconnu |
+| Confiance inférieure à 70 % | Incertain |
+| `prediction` vaut `rotten` | Pourri |
+| Sinon | Sain |
