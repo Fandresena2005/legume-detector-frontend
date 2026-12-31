@@ -31,3 +31,9 @@ pip install -r requirements.txt
 ```
 
 Créez le fichier d'environnement :
+
+```bash
+cp .env.example .env
+```
+
+Définissez `MODEL_PATH=models/legume_detector_model.keras` dans `.env`. Le fichier d'exemple pointe encore vers un fichier `.h5` absent du dépôt.
