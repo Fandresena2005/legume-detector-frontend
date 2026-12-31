@@ -32,3 +32,5 @@ Le découpage utilise `split-folders` avec la graine 42.
 ## Ajustement fin
 
 - Les 30 dernières couches de la base sont entraînables.
+- L'optimiseur est Adam avec un taux d'apprentissage de 1e-5.
+- Des poids de classe compensent le déséquilibre.
