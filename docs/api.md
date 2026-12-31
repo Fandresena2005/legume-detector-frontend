@@ -80,3 +80,9 @@ curl -X DELETE http://127.0.0.1:8000/historique/12
 La réponse est `{"status": "success"}`, même lorsque l'identifiant n'existe pas.
 
 ## Erreurs
+
+Les erreurs renvoyées par l'application suivent ce format :
+
+```json
+{"status": "error", "message": "Description de l'erreur."}
+```
