@@ -28,3 +28,8 @@ L'application web utilise Vue 3, TypeScript, Vite 8 et Tailwind CSS 4.
 |---|---|
 | `usePrediction.ts` | Appelle `/predict` et gère les erreurs |
 | `useHistorique.ts` | Charge et supprime l'historique, mémorise les choix du frigo |
+| `freshness.ts` | Durées de conservation, état et texte de conseil |
+
+## Navigation
+
+Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'historique.
