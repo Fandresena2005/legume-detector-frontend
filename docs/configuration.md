@@ -20,3 +20,9 @@ Définissez-les dans `legume-detector-frontend/.env`.
 | `VITE_API_URL` | `http://localhost:8000` | URL de base du backend |
 
 ## Remarques
+
+Vite lit `VITE_API_URL` au moment du build.
+
+Le navigateur impose aussi une limite fixe de 10 Mo dans `ImageUploader.vue`.
+
+Ne validez jamais les fichiers `.env` dans Git.
