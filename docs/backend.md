@@ -51,3 +51,7 @@ La table `historique` est créée à l'import du module.
 | `resultat` | texte | `Nom : état` |
 | `confiance` | réel | Pourcentage de confiance |
 | `suggestion` | texte | Conseil calculé par `suggerer` |
+
+Un échec d'écriture dans l'historique est journalisé et ne bloque pas la prédiction.
+
+## Comportement de sécurité
