@@ -18,3 +18,5 @@ Les prédictions réussies pendant les tests sont écrites dans la base d'histor
 - Prédiction avec un JPEG valide
 - Prédiction avec un PNG valide
 - Extension non prise en charge
+- Fichier vide
+- Image corrompue
