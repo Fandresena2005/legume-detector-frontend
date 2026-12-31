@@ -15,3 +15,7 @@
 - `docs/nom-court`
 
 ## Avant d'ouvrir une pull request
+
+- Lancez les tests du backend.
+- Lancez `npm run build`.
+- Mettez à jour la documentation quand le comportement change.
