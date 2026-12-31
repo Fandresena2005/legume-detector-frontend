@@ -8,3 +8,10 @@ Envoyez ou prenez une photo d'un fruit ou d'un légume pour savoir s'il paraît 
 - Classification en 29 classes : 14 produits, sains ou pourris, plus « non reconnu »
 - Score de confiance pour chaque analyse
 - Historique des produits analysés avec une durée de conservation indicative
+- Option frigo, recherche, filtres et tri dans l'historique
+
+## Organisation du dépôt
+
+| Chemin | Contenu |
+|---|---|
+| `backend-api/` | Serveur FastAPI et modèle Keras |
