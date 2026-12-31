@@ -51,3 +51,7 @@ Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'histor
 | `verifier` | 0 % de la durée restante |
 | `vite` | 40 % ou moins restants |
 | `sain` | Plus de 40 % restants |
+
+## Durées de conservation
+
+Les durées de `freshness.ts` sont indicatives, en jours.
