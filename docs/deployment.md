@@ -9,3 +9,10 @@ Le dépôt ne contient aucun fichier de configuration de déploiement. L'histori
 | Dossier racine | `backend-api` |
 | Commande de build | `pip install -r requirements.txt` |
 | Commande de démarrage | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+| Version de Python | `3.11.11` |
+
+## Frontend
+
+| Réglage | Valeur |
+|---|---|
+| Dossier racine | `legume-detector-frontend` |
