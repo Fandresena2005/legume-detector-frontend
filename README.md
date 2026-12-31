@@ -42,3 +42,7 @@ npm run dev
 ```
 
 L'application est servie sur `http://localhost:5173` et l'API sur `http://127.0.0.1:8000`.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
