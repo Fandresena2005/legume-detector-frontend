@@ -25,3 +25,11 @@ Les prédictions réussies pendant les tests sont écrites dans la base d'histor
 
 - Points d'accès de l'historique
 - Limite de taille des fichiers
+- Code du frontend
+
+## Vérifications du frontend
+
+```bash
+cd legume-detector-frontend
+npm run build
+```
