@@ -1,0 +1,3 @@
+# Configuration
+
+## Variables du backend
