@@ -37,3 +37,9 @@ cp .env.example .env
 ```
 
 Définissez `MODEL_PATH=models/legume_detector_model.keras` dans `.env`. Le fichier d'exemple pointe encore vers un fichier `.h5` absent du dépôt.
+
+Lancez le serveur :
+
+```bash
+uvicorn app.main:app --reload
+```
