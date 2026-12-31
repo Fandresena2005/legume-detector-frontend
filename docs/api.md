@@ -32,3 +32,15 @@ curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
 - Extensions : `.jpg`, `.jpeg`, `.png`
 - Types de contenu : `image/jpeg`, `image/jpg`, `image/png`
 - Taille maximale : 10 Mo par défaut
+
+### Réponse
+
+```json
+{
+  "status": "success",
+  "prediction": "healthy",
+  "nom": "Pomme",
+  "confidence": 94.72,
+  "probabilities": {"healthy": 95.1, "rotten": 4.2, "autre": 0.7}
+}
+```
