@@ -7,3 +7,6 @@ Définissez-les dans `backend-api/.env`.
 | Variable | Valeur par défaut | Description |
 |---|---|---|
 | `MODEL_PATH` | `models/legume_detector_model.keras` | Fichier du modèle |
+| `ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:5173` | Origines CORS |
+| `MAX_FILE_SIZE_MB` | `10` | Taille maximale d'un envoi |
+| `CLASS_NAMES` | `sain,pourri` | Héritage, non utilisé pour l'inférence |
