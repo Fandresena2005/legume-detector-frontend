@@ -18,3 +18,7 @@ Le dépôt ne contient aucun fichier de configuration de déploiement. L'histori
 | Dossier racine | `legume-detector-frontend` |
 | Commande de build | `npm install && npm run build` |
 | Dossier publié | `dist` |
+
+## Liste de contrôle
+
+- Définissez `VITE_API_URL` avec l'URL publique du backend.
