@@ -14,3 +14,9 @@ Définissez-les dans `backend-api/.env`.
 ## Variables du frontend
 
 Définissez-les dans `legume-detector-frontend/.env`.
+
+| Variable | Valeur par défaut | Description |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:8000` | URL de base du backend |
+
+## Remarques
