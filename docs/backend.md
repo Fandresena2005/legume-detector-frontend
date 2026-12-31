@@ -55,3 +55,7 @@ La table `historique` est créée à l'import du module.
 Un échec d'écriture dans l'historique est journalisé et ne bloque pas la prédiction.
 
 ## Comportement de sécurité
+
+- Les erreurs internes sont journalisées et jamais envoyées au client.
+- Le CORS est limité à `ALLOWED_ORIGINS`.
+- Il n'y a aucune authentification.
