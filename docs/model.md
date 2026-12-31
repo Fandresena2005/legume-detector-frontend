@@ -44,3 +44,7 @@ Le notebook affiche la précision sur le test, un rapport de classification et u
 Pomme, banane, poivron, carotte, concombre, raisin, goyave, jujube, mangue, orange, grenade, pomme de terre, fraise et tomate.
 
 ## Remplacer le modèle
+
+1. Enregistrez le nouveau modèle au format `.keras`.
+2. Mettez à jour `app/classes.json` dans l'ordre des classes d'entraînement.
+3. Mettez à jour `NOMS` dans `app/model.py` pour les nouveaux produits.
