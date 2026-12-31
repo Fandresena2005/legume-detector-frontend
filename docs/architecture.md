@@ -23,3 +23,5 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 ## Parcours d'une prédiction
 
 1. L'utilisateur sélectionne une photo dans `ImageUploader.vue`.
+2. Le navigateur vérifie le type de fichier et la limite de 10 Mo.
+3. `usePrediction` envoie le fichier à `POST /predict`.
