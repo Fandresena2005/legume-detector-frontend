@@ -14,3 +14,11 @@ La documentation interactive est disponible sur `/docs` et `/redoc`.
 | DELETE | `/historique/{ligne_id}` | Supprimer une entrée de l'historique |
 
 ## GET /
+
+```json
+{"message": "Fruit & Vegetable Detection API", "status": "running"}
+```
+
+## POST /predict
+
+Le corps est au format `multipart/form-data` avec un seul champ nommé `file`.
