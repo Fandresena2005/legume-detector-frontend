@@ -15,3 +15,11 @@ cd legume-detector-frontend
 ```
 
 ## Installation du backend
+
+Créez et activez un environnement virtuel :
+
+```bash
+cd backend-api
+python -m venv venv
+venv\Scripts\activate        # macOS / Linux : source venv/bin/activate
+```
