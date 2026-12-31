@@ -27,3 +27,6 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 3. `usePrediction` envoie le fichier à `POST /predict`.
 4. Le serveur vérifie l'extension, le type de contenu, la taille et que le fichier n'est pas vide.
 5. L'image est convertie en RGB et redimensionnée en 224x224.
+6. Le modèle renvoie une probabilité par classe.
+7. Le serveur enregistre le résultat dans l'historique.
+8. Le navigateur affiche le verdict et une bulle de conseil.
