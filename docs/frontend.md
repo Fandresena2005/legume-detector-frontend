@@ -42,3 +42,9 @@ Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'histor
 | Confiance inférieure à 70 % | Incertain |
 | `prediction` vaut `rotten` | Pourri |
 | Sinon | Sain |
+
+## État de conservation
+
+| Statut | Règle |
+|---|---|
+| `jeter` | Détecté pourri |
