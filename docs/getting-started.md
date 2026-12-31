@@ -8,3 +8,10 @@
 - Git
 
 ## Cloner le dépôt
+
+```bash
+git clone https://github.com/Fandresena2005/legume-detector-frontend.git
+cd legume-detector-frontend
+```
+
+## Installation du backend
