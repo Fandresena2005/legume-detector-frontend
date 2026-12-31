@@ -10,3 +10,10 @@ Détecter les produits sains ou pourris afin de réduire le gaspillage alimentai
 
 - Jeu Kaggle `muhammad0subhan/fruit-and-vegetable-disease-healthy-vs-rotten`
 - Jeu Kaggle `prasunroy/natural-images`, utilisé pour la classe `autre` sans son dossier `fruit`
+- Photos personnelles facultatives issues de `mes_photos.zip`, ajoutées à `autre`
+
+## Découpage des données
+
+| Partie | Proportion |
+|---|---|
+| Entraînement | 80 % |
