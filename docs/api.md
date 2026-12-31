@@ -22,3 +22,9 @@ La documentation interactive est disponible sur `/docs` et `/redoc`.
 ## POST /predict
 
 Le corps est au format `multipart/form-data` avec un seul champ nommé `file`.
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
+```
+
+### Fichiers acceptés
