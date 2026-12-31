@@ -17,3 +17,5 @@ L'application web utilise Vue 3, TypeScript, Vite 8 et Tailwind CSS 4.
 | `App.vue` | Page d'accueil, section d'analyse et navigation |
 | `ImageUploader.vue` | Glisser-déposer, appareil photo, aperçu et contrôles du fichier |
 | `PredictionResult.vue` | Carte du verdict et barre de confiance |
+| `LoadingSpinner.vue` | Indicateur de chargement |
+| `Historique.vue` | Grille des produits, filtres, tri et retrait |
