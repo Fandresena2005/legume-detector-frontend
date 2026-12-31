@@ -58,3 +58,6 @@ npm run dev
 ## Vérifier l'installation
 
 1. Ouvrez `http://127.0.0.1:8000/` et vérifiez que le statut est `running`.
+2. Ouvrez `http://localhost:5173`.
+3. Analysez une photo.
+4. Ouvrez « Mes produits » et vérifiez que le produit apparaît.
