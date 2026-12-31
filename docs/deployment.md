@@ -16,3 +16,5 @@ Le dépôt ne contient aucun fichier de configuration de déploiement. L'histori
 | Réglage | Valeur |
 |---|---|
 | Dossier racine | `legume-detector-frontend` |
+| Commande de build | `npm install && npm run build` |
+| Dossier publié | `dist` |
