@@ -72,3 +72,11 @@ Renvoie les entrées les plus récentes en premier.
 ```
 
 ## DELETE /historique/{ligne_id}
+
+```bash
+curl -X DELETE http://127.0.0.1:8000/historique/12
+```
+
+La réponse est `{"status": "success"}`, même lorsque l'identifiant n'existe pas.
+
+## Erreurs
