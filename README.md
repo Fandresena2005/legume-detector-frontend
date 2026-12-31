@@ -15,3 +15,5 @@ Envoyez ou prenez une photo d'un fruit ou d'un légume pour savoir s'il paraît 
 | Chemin | Contenu |
 |---|---|
 | `backend-api/` | Serveur FastAPI et modèle Keras |
+| `legume-detector-frontend/` | Application web Vue 3 |
+| `fruit_and_non_fruit_name.ipynb` | Notebook d'entraînement et d'évaluation |
