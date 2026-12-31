@@ -17,3 +17,7 @@ Envoyez ou prenez une photo d'un fruit ou d'un légume pour savoir s'il paraît 
 | `backend-api/` | Serveur FastAPI et modèle Keras |
 | `legume-detector-frontend/` | Application web Vue 3 |
 | `fruit_and_non_fruit_name.ipynb` | Notebook d'entraînement et d'évaluation |
+| `docs/` | Documentation du projet |
+| `.python-version` | Version de Python (3.11.11) |
+
+## Démarrage rapide
