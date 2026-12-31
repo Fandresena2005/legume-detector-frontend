@@ -23,3 +23,11 @@ cd backend-api
 python -m venv venv
 venv\Scripts\activate        # macOS / Linux : source venv/bin/activate
 ```
+
+Installez les dépendances :
+
+```bash
+pip install -r requirements.txt
+```
+
+Créez le fichier d'environnement :
