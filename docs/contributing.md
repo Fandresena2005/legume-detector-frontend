@@ -5,3 +5,5 @@
 1. Ne travaillez jamais directement sur `main`.
 2. Créez une branche par tâche.
 3. Validez souvent avec des messages clairs.
+4. Poussez la branche et ouvrez une pull request.
+5. Faites relire avant de fusionner.
