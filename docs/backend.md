@@ -38,3 +38,8 @@ Les pixels restent entre 0 et 255. Le modèle les normalise lui-même.
 
 - La classe la plus probable donne `prediction`, `nom` et `confidence`.
 - Les noms de classes suivent le format `Produit__Etat`.
+- `probabilities` additionne toutes les classes d'un même état.
+
+## Historique
+
+La table `historique` est créée à l'import du module.
