@@ -37,3 +37,9 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 2. Elle le recharge toutes les 30 secondes et après chaque analyse.
 3. Les éléments non reconnus et les résultats sous 70 % de confiance sont masqués.
 4. La durée de conservation restante est calculée dans le navigateur.
+
+## Stockage des données
+
+| Donnée | Emplacement |
+|---|---|
+| Historique des analyses | `backend-api/app/historique.db` |
