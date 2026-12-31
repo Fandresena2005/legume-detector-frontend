@@ -15,3 +15,7 @@ Le backend est une application FastAPI située dans `backend-api/`.
 | `app/classes.json` | Liste ordonnée des 29 classes |
 | `scripts/calibrate.py` | Ancienne vérification de l'ordre des classes |
 | `tests/test_api.py` | Tests de l'API |
+
+## Démarrage
+
+Le modèle est chargé une seule fois, dans le gestionnaire `lifespan` de FastAPI.
