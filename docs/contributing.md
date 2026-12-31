@@ -12,3 +12,6 @@
 
 - `feature/nom-court`
 - `fix/nom-court`
+- `docs/nom-court`
+
+## Avant d'ouvrir une pull request
