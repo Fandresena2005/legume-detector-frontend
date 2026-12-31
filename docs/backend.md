@@ -25,3 +25,6 @@ Le démarrage échoue si le modèle ne peut pas être lu.
 Il échoue aussi si la taille de sortie du modèle diffère du nombre de classes.
 
 ## Prétraitement
+
+1. Décoder les octets avec Pillow.
+2. Rejeter les fichiers qui ne sont pas des images valides.
