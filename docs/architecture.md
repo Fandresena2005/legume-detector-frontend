@@ -30,3 +30,7 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 6. Le modèle renvoie une probabilité par classe.
 7. Le serveur enregistre le résultat dans l'historique.
 8. Le navigateur affiche le verdict et une bulle de conseil.
+
+## Parcours de l'historique
+
+1. L'application charge `GET /historique` au démarrage.
