@@ -30,3 +30,8 @@ Il échoue aussi si la taille de sortie du modèle diffère du nombre de classes
 2. Rejeter les fichiers qui ne sont pas des images valides.
 3. Convertir en RGB.
 4. Redimensionner en 224x224 avec un rééchantillonnage bilinéaire.
+5. Renvoyer un tableau `float32` de forme `(1, 224, 224, 3)`.
+
+Les pixels restent entre 0 et 255. Le modèle les normalise lui-même.
+
+## Inférence
