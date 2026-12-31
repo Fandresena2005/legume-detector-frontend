@@ -28,3 +28,7 @@ curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
 ```
 
 ### Fichiers acceptés
+
+- Extensions : `.jpg`, `.jpeg`, `.png`
+- Types de contenu : `image/jpeg`, `image/jpg`, `image/png`
+- Taille maximale : 10 Mo par défaut
