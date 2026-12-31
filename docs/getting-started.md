@@ -43,3 +43,14 @@ Lancez le serveur :
 ```bash
 uvicorn app.main:app --reload
 ```
+
+Exécutez cette commande depuis `backend-api/`, car le chemin du modèle est relatif.
+
+## Installation du frontend
+
+```bash
+cd legume-detector-frontend
+npm install
+cp .env.example .env
+npm run dev
+```
