@@ -19,3 +19,9 @@ Le backend est une application FastAPI située dans `backend-api/`.
 ## Démarrage
 
 Le modèle est chargé une seule fois, dans le gestionnaire `lifespan` de FastAPI.
+
+Le démarrage échoue si le modèle ne peut pas être lu.
+
+Il échoue aussi si la taille de sortie du modèle diffère du nombre de classes.
+
+## Prétraitement
