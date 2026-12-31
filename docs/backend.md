@@ -43,3 +43,8 @@ Les pixels restent entre 0 et 255. Le modèle les normalise lui-même.
 ## Historique
 
 La table `historique` est créée à l'import du module.
+
+| Colonne | Type | Contenu |
+|---|---|---|
+| `id` | entier | Clé primaire |
+| `date` | texte | Horodatage ISO, heure locale du serveur |
