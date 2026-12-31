@@ -23,3 +23,8 @@ L'application web utilise Vue 3, TypeScript, Vite 8 et Tailwind CSS 4.
 | `HelloWorld.vue` | Composant du modèle Vite, non utilisé |
 
 ## Composables
+
+| Fichier | Rôle |
+|---|---|
+| `usePrediction.ts` | Appelle `/predict` et gère les erreurs |
+| `useHistorique.ts` | Charge et supprime l'historique, mémorise les choix du frigo |
