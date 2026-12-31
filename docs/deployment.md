@@ -22,3 +22,6 @@ Le dépôt ne contient aucun fichier de configuration de déploiement. L'histori
 ## Liste de contrôle
 
 - Définissez `VITE_API_URL` avec l'URL publique du backend.
+- Ajoutez l'URL publique du frontend à `ALLOWED_ORIGINS`.
+- Utilisez un stockage persistant pour `historique.db`.
+- Protégez le point de suppression avant toute mise en ligne publique.
