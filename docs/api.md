@@ -86,3 +86,9 @@ Les erreurs renvoyées par l'application suivent ce format :
 ```json
 {"status": "error", "message": "Description de l'erreur."}
 ```
+
+| Code | Cause |
+|---|---|
+| 400 | Fichier absent, vide, trop volumineux, non pris en charge ou corrompu |
+| 500 | Échec du prétraitement, de l'inférence ou erreur interne |
+| 503 | Modèle pas encore chargé |
