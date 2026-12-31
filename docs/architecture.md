@@ -25,3 +25,5 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 1. L'utilisateur sélectionne une photo dans `ImageUploader.vue`.
 2. Le navigateur vérifie le type de fichier et la limite de 10 Mo.
 3. `usePrediction` envoie le fichier à `POST /predict`.
+4. Le serveur vérifie l'extension, le type de contenu, la taille et que le fichier n'est pas vide.
+5. L'image est convertie en RGB et redimensionnée en 224x224.
