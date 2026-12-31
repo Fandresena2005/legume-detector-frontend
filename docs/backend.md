@@ -48,3 +48,6 @@ La table `historique` est créée à l'import du module.
 |---|---|---|
 | `id` | entier | Clé primaire |
 | `date` | texte | Horodatage ISO, heure locale du serveur |
+| `resultat` | texte | `Nom : état` |
+| `confiance` | réel | Pourcentage de confiance |
+| `suggestion` | texte | Conseil calculé par `suggerer` |
