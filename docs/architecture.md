@@ -18,3 +18,8 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 | Serveur FastAPI | Valider les envois, lancer l'inférence, enregistrer les résultats |
 | Modèle Keras | Classer l'image parmi 29 classes |
 | Base SQLite | Conserver l'historique des analyses |
+| Notebook | Construire le jeu de données, entraîner et évaluer le modèle |
+
+## Parcours d'une prédiction
+
+1. L'utilisateur sélectionne une photo dans `ImageUploader.vue`.
