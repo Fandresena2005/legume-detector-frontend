@@ -31,3 +31,14 @@ venv\Scripts\activate        # macOS / Linux : source venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
+
+Démarrez le frontend dans un second terminal :
+
+```bash
+cd legume-detector-frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+L'application est servie sur `http://localhost:5173` et l'API sur `http://127.0.0.1:8000`.
