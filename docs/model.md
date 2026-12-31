@@ -17,3 +17,5 @@ Détecter les produits sains ou pourris afin de réduire le gaspillage alimentai
 | Partie | Proportion |
 |---|---|
 | Entraînement | 80 % |
+| Validation | 10 % |
+| Test | 10 % |
