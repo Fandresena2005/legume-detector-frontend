@@ -51,3 +51,5 @@ curl -X POST http://127.0.0.1:8000/predict -F "file=@photo.jpg"
 |---|---|---|
 | `status` | chaîne | `success` |
 | `prediction` | chaîne | `healthy`, `rotten` ou `autre` |
+| `nom` | chaîne | Nom français du produit, ou `Non reconnu` |
+| `confidence` | nombre | Probabilité de la classe retenue, de 0 à 100 |
