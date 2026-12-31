@@ -7,3 +7,6 @@ Le backend est une application FastAPI située dans `backend-api/`.
 | Fichier | Rôle |
 |---|---|
 | `app/main.py` | Application, CORS, gestion des erreurs, `/` et `/predict` |
+| `app/model.py` | Chargement du modèle et inférence |
+| `app/preprocessing.py` | Décodage et redimensionnement des images |
+| `app/historique.py` | Historique SQLite et ses routes |
