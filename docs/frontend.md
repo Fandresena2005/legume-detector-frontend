@@ -33,3 +33,9 @@ L'application web utilise Vue 3, TypeScript, Vite 8 et Tailwind CSS 4.
 ## Navigation
 
 Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'historique.
+
+## Affichage du verdict
+
+| Condition | Verdict |
+|---|---|
+| `prediction` vaut `autre` | Non reconnu |
