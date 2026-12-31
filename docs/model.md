@@ -27,3 +27,8 @@ Le découpage utilise `split-folders` avec la graine 42.
 - Base EfficientNetB0
 - Entrée de taille 224x224x3
 - 29 classes en sortie
+- Normalisation incluse dans le modèle
+
+## Ajustement fin
+
+- Les 30 dernières couches de la base sont entraînables.
