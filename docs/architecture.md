@@ -34,3 +34,6 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 ## Parcours de l'historique
 
 1. L'application charge `GET /historique` au démarrage.
+2. Elle le recharge toutes les 30 secondes et après chaque analyse.
+3. Les éléments non reconnus et les résultats sous 70 % de confiance sont masqués.
+4. La durée de conservation restante est calculée dans le navigateur.
