@@ -7,3 +7,8 @@
 3. Validez souvent avec des messages clairs.
 4. Poussez la branche et ouvrez une pull request.
 5. Faites relire avant de fusionner.
+
+## Noms de branches
+
+- `feature/nom-court`
+- `fix/nom-court`
