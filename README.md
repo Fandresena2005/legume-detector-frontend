@@ -54,3 +54,8 @@ L'application est servie sur `http://localhost:5173` et l'API sur `http://127.0.
 - [Configuration](docs/configuration.md)
 - [Tests](docs/testing.md)
 - [Déploiement](docs/deployment.md)
+- [Contribuer](docs/contributing.md)
+
+## Avertissement
+
+Le verdict repose uniquement sur l'aspect visuel. Il ne garantit pas la sécurité alimentaire.
