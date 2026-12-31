@@ -25,3 +25,5 @@ Le découpage utilise `split-folders` avec la graine 42.
 ## Modèle
 
 - Base EfficientNetB0
+- Entrée de taille 224x224x3
+- 29 classes en sortie
