@@ -12,3 +12,6 @@ Le backend est une application FastAPI située dans `backend-api/`.
 | `app/historique.py` | Historique SQLite et ses routes |
 | `app/config.py` | Réglages issus de l'environnement |
 | `app/schemas.py` | Modèles de réponse Pydantic |
+| `app/classes.json` | Liste ordonnée des 29 classes |
+| `scripts/calibrate.py` | Ancienne vérification de l'ordre des classes |
+| `tests/test_api.py` | Tests de l'API |
