@@ -55,3 +55,9 @@ Il n'y a pas de routeur. L'ancre `#historique` de l'URL affiche la page d'histor
 ## Durées de conservation
 
 Les durées de `freshness.ts` sont indicatives, en jours.
+
+Les valeurs marquées `estimate` n'ont pas été vérifiées auprès d'une source.
+
+## Alias d'import
+
+`@` désigne le dossier `src/`.
