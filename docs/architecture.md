@@ -43,3 +43,6 @@ Navigateur (Vue 3)  --HTTP-->  FastAPI  -->  Modèle Keras
 | Donnée | Emplacement |
 |---|---|
 | Historique des analyses | `backend-api/app/historique.db` |
+| Produits placés au frigo | `localStorage` du navigateur, clé `frigo` |
+| Table des durées de conservation | `src/composables/freshness.ts` |
+| Liste des classes | `backend-api/app/classes.json` |
