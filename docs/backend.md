@@ -35,3 +35,6 @@ Il échoue aussi si la taille de sortie du modèle diffère du nombre de classes
 Les pixels restent entre 0 et 255. Le modèle les normalise lui-même.
 
 ## Inférence
+
+- La classe la plus probable donne `prediction`, `nom` et `confidence`.
+- Les noms de classes suivent le format `Produit__Etat`.
